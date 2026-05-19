@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Sadiq — SAP BTP & Integration Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white:   #ffffff;
+    --off:     #f8f7f5;
+    --stone:   #f0ede8;
+    --mist:    #e8e4de;
+    --warm:    #c8bfb0;
+    --mid:     #9a9089;
+    --text:    #2a2520;
+    --sub:     #6b6158;
+    --accent:  #3d5a80;
+    --accent2: #8b6914;
+    --line:    #ddd8d0;
+    --mono:    'DM Mono', monospace;
+    --serif:   'Cormorant Garamond', serif;
+    --sans:    'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: .018;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding .3s;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.4rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 300;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sub);
+    text-decoration: none;
+    transition: color .2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width .25s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--line) 30%, var(--line) 70%, transparent);
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+    margin-bottom: .6rem;
+    color: var(--text);
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--sub);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    color: var(--sub);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: .92rem;
+    color: var(--sub);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.8rem;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all .25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(61,90,128,.25);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--mist);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 6rem 6rem 4rem;
+    background: var(--off);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,90,128,.06) 0%, transparent 70%);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--mist);
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--off);
+    padding: 2rem 1.6rem;
+    transition: background .2s;
+  }
+
+  .stat-card:hover { background: var(--white); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+
+  .stat-num span {
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.6rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-icon svg { width: 18px; height: 18px; fill: white; }
+
+  .cert-text { flex: 1; }
+
+  .cert-title {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .cert-sub {
+    font-size: .75rem;
+    color: var(--mid);
+    margin-top: .15rem;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  section {
+    padding: 7rem 6rem;
+  }
+
+  section:nth-child(even) {
+    background: var(--off);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .15em;
+    color: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 1rem;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: .97rem;
+    color: var(--sub);
+    margin-bottom: 1.4rem;
+    line-height: 1.85;
+  }
+
+  .about-text p:first-child {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .about-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: .5rem;
+  }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .info-value {
+    font-size: .9rem;
+    color: var(--text);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .skill-group {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background .2s;
+  }
+
+  .skill-group:hover { background: var(--off); }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    list-style: none;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .88rem;
+    color: var(--sub);
+  }
+
+  .skill-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--warm);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta { padding-top: .2rem; }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    color: var(--mid);
+    margin-bottom: .5rem;
+  }
+
+  .exp-company {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: .2rem;
+  }
+
+  .exp-location {
+    font-size: .78rem;
+    color: var(--mid);
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  .exp-bullets li {
+    display: flex;
+    gap: 1rem;
+    font-size: .88rem;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    color: var(--warm);
+    flex-shrink: 0;
+    margin-top: .05em;
+  }
+
+  .exp-bullets li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 2.8rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transition: background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+
+  .project-card:hover { background: var(--off); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .15em;
+    color: var(--warm);
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: .87rem;
+    color: var(--sub);
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  .project-result {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
+    background: var(--stone);
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    color: var(--accent);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .5rem;
+  }
+
+  .tag {
+    padding: .25rem .7rem;
+    border: 1px solid var(--mist);
+    font-family: var(--mono);
+    font-size: .63rem;
+    letter-spacing: .06em;
+    color: var(--mid);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .cert-card {
+    background: var(--off);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background .2s;
+  }
+
+  .cert-card:hover { background: var(--white); }
+
+  .cert-card-icon {
+    width: 44px; height: 44px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-card-icon svg { width: 22px; height: 22px; fill: white; }
+
+  .cert-card-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .cert-card-issuer {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .cert-card-desc {
+    font-size: .83rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--text);
+    color: var(--white);
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-line { background: rgba(255,255,255,.15); }
+  #contact .section-num { color: var(--warm); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-statement {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.45;
+    color: rgba(255,255,255,.9);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .contact-statement em {
+    color: var(--warm);
+    font-style: normal;
+  }
+
+  .contact-sub {
+    font-size: .9rem;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.3rem 1.5rem;
+    background: rgba(255,255,255,.05);
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .contact-link:hover { background: rgba(255,255,255,.1); }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: .2rem;
+  }
+
+  .contact-link-value {
+    font-size: .9rem;
+    color: rgba(255,255,255,.85);
+  }
+
+  .contact-link-arrow {
+    color: rgba(255,255,255,.3);
+    font-size: 1.1rem;
+    transition: transform .2s, color .2s;
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    transform: translate(3px, -3px);
+    color: var(--warm);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 1.5rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    color: rgba(255,255,255,.25);
+  }
+
+  .footer-back {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    color: rgba(255,255,255,.25);
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  .footer-back:hover { color: rgba(255,255,255,.6); }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children */
+  .stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:.05s; }
+  .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.15s; }
+  .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.25s; }
+  .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.35s; }
+  .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.45s; }
+  .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.55s; }
+
+  /* Hero entrance */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag    { animation: fadeUp .7s ease .1s both; }
+  .hero-name   { animation: fadeUp .7s ease .25s both; }
+  .hero-title  { animation: fadeUp .7s ease .38s both; }
+  .hero-desc   { animation: fadeUp .7s ease .48s both; }
+  .hero-btns   { animation: fadeUp .7s ease .58s both; }
+  .stat-grid   { animation: fadeUp .7s ease .35s both; }
+  .cert-badge  { animation: fadeUp .7s ease .55s both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.4rem; }
+    section { padding: 5rem 2rem; }
+
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 3rem 2rem 5rem; }
+
+    .about-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    .skills-layout,
+    .cert-section { grid-template-columns: 1fr; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+
+    .exp-item { grid-template-columns: 1fr; gap: .8rem; }
+
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#hero" class="nav-logo">MS<span style="color:var(--mid)"> / portfolio</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Full-Time & Contract Roles</div>
+    <h1 class="hero-name">Mohammad<br><em>Sadiq</em></h1>
+    <p class="hero-title">SAP BTP & CPI Integration Developer</p>
+    <p class="hero-desc">
+      I build the integrations that do not fail in production. End-to-end SAP BTP architecture, intelligent automation with SAP Joule, and ABAP-based interfaces — across the full integration stack.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Get in Touch ↗</a>
+      <a href="#projects" class="btn btn-ghost">View Work</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label">Integration Scenarios Deployed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40<span>%</span></div>
+        <div class="stat-label">Reduction in Manual Effort</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30<span>%</span></div>
+        <div class="stat-label">Data Flow Efficiency Gain</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Critical Production Failures</div>
+      </div>
+    </div>
+
+    <div class="cert-badge">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+      </div>
+      <div class="cert-text">
+        <div class="cert-title">SAP Certified Associate</div>
+        <div class="cert-sub">Integration Developer · SAP BTP & CPI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Real-time integrations between SAP S/4HANA and third-party systems do not fail quietly — they fail in production, at midnight, with business processes frozen. I build the integrations that do not fail.</p>
+      <p>At Clogration, I design and deliver end-to-end integration architectures connecting SAP S/4HANA, FICO modules, and external platforms using SAP Integration Suite, REST, OData, and ABAP-based interfaces including IDocs, RFCs, and BAPIs.</p>
+      <p>What makes my background different is the combination of layers I operate in simultaneously — middleware configuration, ABAP debugging, and AI-driven automation using SAP Joule. That full-stack depth is rare and it's exactly what enterprise SAP programs need right now.</p>
+      <p>Before SAP, I built REST APIs and backend services at Cognizant using C# and ASP.NET — giving me the systems-thinking foundation that makes me a stronger integration consultant, not just a configuration resource.</p>
+    </div>
+
+    <div class="about-aside reveal">
+      <div class="info-row">
+        <span class="info-label">Location</span>
+        <span class="info-value">Dallas, Texas — Open to Relocation</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Current Role</span>
+        <span class="info-value">SAP BTP & CPI Integration Developer, Clogration</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Education</span>
+        <span class="info-value">M.S. Information Systems, Cleveland State University</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Certification</span>
+        <span class="info-value">SAP Certified Associate — Integration Developer</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Availability</span>
+        <span class="info-value">Full-time & Contract — Available Immediately</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email</span>
+        <span class="info-value">mdsadiq3345@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-layout stagger">
+    <div class="skill-group">
+      <div class="skill-group-title">SAP Platform & Integration</div>
+      <ul class="skill-list">
+        <li class="skill-item">SAP BTP (Business Technology Platform)</li>
+        <li class="skill-item">SAP Integration Suite / CPI</li>
+        <li class="skill-item">SAP Cloud Connector</li>
+        <li class="skill-item">SAP API Management (APIM)</li>
+        <li class="skill-item">SAP Process Orchestration (PO/PI)</li>
+        <li class="skill-item">SAP S/4HANA & FICO Modules</li>
+        <li class="skill-item">SAP Joule AI Automation</li>
+        <li class="skill-item">SAP BTP Cockpit</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Integration & Development</div>
+      <ul class="skill-list">
+        <li class="skill-item">iFlow Design & Development</li>
+        <li class="skill-item">REST & OData APIs</li>
+        <li class="skill-item">SOAP & IDoc Integration</li>
+        <li class="skill-item">ABAP (IDocs, RFCs, BAPIs)</li>
+        <li class="skill-item">Groovy Scripting</li>
+        <li class="skill-item">Message & Value Mapping</li>
+        <li class="skill-item">OAuth 2.0 / Certificate Auth</li>
+        <li class="skill-item">Postman API Testing</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Backend & Tools</div>
+      <ul class="skill-list">
+        <li class="skill-item">C# & ASP.NET</li>
+        <li class="skill-item">Python & SQL</li>
+        <li class="skill-item">Microsoft SQL Server</li>
+        <li class="skill-item">Git & GitHub</li>
+        <li class="skill-item">CI/CD Pipelines</li>
+        <li class="skill-item">Agile / Scrum</li>
+        <li class="skill-item">Technical Documentation</li>
+        <li class="skill-item">ABAP Debugging & Monitoring</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">May 2025 — Present</div>
+        <div class="exp-company">Clogration</div>
+        <div class="exp-location">Plano, Texas</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">SAP BTP & CPI Integration Developer</div>
+        <ul class="exp-bullets">
+          <li>Architected and deployed <strong>15+ real-time integration scenarios</strong> on SAP CPI connecting SAP S/4HANA to third-party platforms, improving end-to-end data flow efficiency by <strong>30%</strong>.</li>
+          <li>Engineered intelligent BTP workflows leveraging SAP Joule and AI-driven automation, cutting manual processing effort by <strong>40%</strong> across key financial and operational processes.</li>
+          <li>Developed ABAP-based interfaces — IDocs, RFCs, and BAPIs — enabling reliable data exchange across <strong>5+ systems</strong> with zero critical production failures post-deployment.</li>
+          <li>Designed REST, OData, and API-based integrations producing documentation that reduced new team member onboarding time by <strong>50%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2025 — May 2025</div>
+        <div class="exp-company">Clogration</div>
+        <div class="exp-location">Plano, Texas</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Associate Trainee</div>
+        <ul class="exp-bullets">
+          <li>Built and tested SAP CPI iFlows for <strong>8+ integration scenarios</strong>, keeping UAT cycles under 2 weeks per release.</li>
+          <li>Executed ABAP interface validation and IDoc monitoring across <strong>3 workstreams</strong>, resolving mapping errors before production.</li>
+          <li>Resolved <strong>20+ defects</strong> during integration testing, cutting regression issues by 35% across two sprint cycles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2023 — Jul 2023</div>
+        <div class="exp-company">Concentrix</div>
+        <div class="exp-location">Bengaluru, India</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Business Analyst</div>
+        <ul class="exp-bullets">
+          <li>Analyzed operational datasets of <strong>100,000+ records</strong> to surface trends supporting 3 executive decision-making initiatives.</li>
+          <li>Achieved <strong>98%+ data accuracy</strong> validating flows across 4 system-linked reporting pipelines.</li>
+          <li>Streamlined <strong>5 manual reporting processes</strong>, reducing team effort by 30% through workflow redesign.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2022 — Jan 2023</div>
+        <div class="exp-company">Cognizant</div>
+        <div class="exp-location">Bengaluru, India</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Programmer Analyst</div>
+        <ul class="exp-bullets">
+          <li>Developed <strong>10+ backend modules</strong> in C#, ASP.NET, and SQL Server for enterprise-scale integrations serving a global client base.</li>
+          <li>Built REST APIs enabling system-to-system communication across <strong>3 platforms</strong>, reducing manual handoffs by 25%.</li>
+          <li>Resolved <strong>40+ performance issues</strong> across a 6-person Agile team, reducing regression defect rate by 20%.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid stagger">
+
+    <div class="project-card">
+      <div class="project-num">Project 01</div>
+      <div class="project-title">SAP S/4HANA ↔ Third-Party Real-Time Integration</div>
+      <div class="project-desc">
+        Designed and deployed end-to-end integration flows connecting SAP S/4HANA with external platforms using SAP BTP Integration Suite. Configured iFlows, message mappings, and error handling pipelines. Installed and configured integration tools via SAP BTP Cockpit and validated all endpoints using Postman with certificate-based authentication.
+      </div>
+      <div class="project-result">↑ 30% data flow efficiency improvement</div>
+      <div class="project-tags">
+        <span class="tag">SAP BTP</span>
+        <span class="tag">SAP CPI</span>
+        <span class="tag">iFlow</span>
+        <span class="tag">REST</span>
+        <span class="tag">Postman</span>
+        <span class="tag">OAuth 2.0</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">Project 02</div>
+      <div class="project-title">AI-Driven Workflow Automation with SAP Joule</div>
+      <div class="project-desc">
+        Implemented intelligent automation workflows on SAP BTP leveraging SAP Joule to eliminate manual data entry and process handoffs across key financial and operational processes. Integrated AI-driven triggers with FICO module data flows, reducing human intervention across business-critical workflows.
+      </div>
+      <div class="project-result">↓ 40% reduction in manual processing effort</div>
+      <div class="project-tags">
+        <span class="tag">SAP BTP</span>
+        <span class="tag">SAP Joule</span>
+        <span class="tag">AI Automation</span>
+        <span class="tag">SAP FICO</span>
+        <span class="tag">S/4HANA</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">Project 03</div>
+      <div class="project-title">ABAP Interface Layer — IDoc, RFC & BAPI Development</div>
+      <div class="project-desc">
+        Built and maintained ABAP-based integration interfaces across 5+ SAP and non-SAP systems. Developed IDoc monitoring pipelines, validated RFC connections, and implemented BAPI-based data exchange patterns. Performed deep ABAP debugging to resolve mapping issues and runtime errors — all with zero critical production failures post-deployment.
+      </div>
+      <div class="project-result">Zero critical production failures</div>
+      <div class="project-tags">
+        <span class="tag">ABAP</span>
+        <span class="tag">IDoc</span>
+        <span class="tag">RFC</span>
+        <span class="tag">BAPI</span>
+        <span class="tag">S/4HANA</span>
+        <span class="tag">Debugging</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">Project 04</div>
+      <div class="project-title">API Management & Secure Integration Setup</div>
+      <div class="project-desc">
+        Configured SAP BTP Cockpit to deploy integration tools, manage destinations, and establish secure API connections. Downloaded and installed SSL certificates for endpoint authentication, validated API calls end-to-end via Postman, and documented integration patterns adopted by the full project team for onboarding.
+      </div>
+      <div class="project-result">↓ 50% onboarding time for new developers</div>
+      <div class="project-tags">
+        <span class="tag">SAP BTP Cockpit</span>
+        <span class="tag">API Management</span>
+        <span class="tag">SSL Certificates</span>
+        <span class="tag">Postman</span>
+        <span class="tag">OData</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cert-section stagger">
+
+    <div class="cert-card">
+      <div class="cert-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+      </div>
+      <div class="cert-card-title">SAP Certified Associate — Integration Developer</div>
+      <div class="cert-card-issuer">SAP SE</div>
+      <div class="cert-card-desc">Validates hands-on expertise in SAP CPI, SAP Integration Suite, iFlow design, API Management, and BTP service configuration for enterprise integration scenarios.</div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 14l7-7-1.4-1.4L12 14.2l-3.6-3.6L7 12l5 5z"/></svg>
+      </div>
+      <div class="cert-card-title">M.S. Information Systems</div>
+      <div class="cert-card-issuer">Cleveland State University · 2025</div>
+      <div class="cert-card-desc">Graduate degree covering data architecture, enterprise systems integration, and information technology management with applied project work in SAP environments.</div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.18V11c0 3.83-2.6 7.4-6 8.93C8.6 18.4 6 14.83 6 11V7.18L12 5z"/></svg>
+      </div>
+      <div class="cert-card-title">SAP BTP Platform Proficiency</div>
+      <div class="cert-card-issuer">Practical Experience · Clogration</div>
+      <div class="cert-card-desc">Hands-on production experience with SAP BTP Cockpit, Integration Suite, Cloud Connector, API Management, and AI-driven automation using SAP Joule across live enterprise environments.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-num" style="color:var(--warm)">06</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line" style="background:rgba(255,255,255,.12)"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-statement">
+        Looking for an SAP BTP developer who delivers in <em>production,</em> not just in demos?
+      </p>
+      <p class="contact-sub">
+        I'm open to full-time roles and contract engagements across the US. Based in Dallas, TX and open to relocation. I respond the same day.
+      </p>
+      <a href="mailto:mdsadiq3345@gmail.com" class="btn btn-primary" style="background:var(--white);color:var(--text);">
+        Send a Message ↗
+      </a>
+    </div>
+
+    <div class="contact-links reveal">
+      <a href="mailto:mdsadiq3345@gmail.com" class="contact-link">
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">mdsadiq3345@gmail.com</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/mohammad-sadiq-p-06abb11a0" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">mohammad-sadiq-p-06abb11a0</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a href="https://github.com/mdsadiq3345" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">GitHub</div>
+          <div class="contact-link-value">github.com/mdsadiq3345</div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <div class="contact-link" style="cursor:default;">
+        <div>
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-value">Dallas, Texas · Open to Relocation</div>
+        </div>
+        <span class="contact-link-arrow" style="opacity:.2">📍</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-copy">© 2026 Mohammad Sadiq. SAP BTP & CPI Integration Developer.</span>
+  <a href="#hero" class="footer-back">Back to top ↑</a>
+</footer>
+
+<!-- ─── SCROLL ANIMATIONS ─── -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '1rem 4rem' : '1.4rem 4rem';
+  });
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 120;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--accent)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
